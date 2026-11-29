@@ -13,7 +13,7 @@ export function hasApiKey(): boolean {
 }
 
 function client() {
-  return new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
+  return new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY, ...(process.env.ANTHROPIC_WORKSPACE_ID?.trim() ? { defaultHeaders: { "anthropic-workspace-id": process.env.ANTHROPIC_WORKSPACE_ID.trim() } } : {}) });
 }
 
 function firstText(msg: Anthropic.Message): string {
