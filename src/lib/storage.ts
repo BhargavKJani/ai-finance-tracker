@@ -8,7 +8,7 @@ export interface Settings {
   currency: string;
 }
 
-export const DEFAULT_SETTINGS: Settings = { currency: "USD" };
+export const DEFAULT_SETTINGS: Settings = { currency: "INR" };
 
 /** IndexedDB first (idb-keyval), localStorage as a fallback. Everything stays on-device. */
 async function read<T>(key: string): Promise<T | undefined> {

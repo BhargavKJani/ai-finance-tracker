@@ -22,9 +22,9 @@ export function HeroPreview() {
       <div className="mb-4 flex items-center justify-between">
         <div>
           <p className="text-xs uppercase tracking-widest text-[var(--color-muted)]">Forecast · Nov</p>
-          <p className="font-[family-name:var(--font-display)] text-3xl font-bold">$4,712</p>
+          <p className="font-[family-name:var(--font-display)] text-3xl font-bold">₹38,950</p>
         </div>
-        <span className="rounded-full bg-emerald-400/15 px-3 py-1 text-xs font-medium text-emerald-300">-$312 with what-if</span>
+        <span className="rounded-full bg-emerald-400/15 px-3 py-1 text-xs font-medium text-emerald-300">-₹2,400 with what-if</span>
       </div>
       <div className="flex h-36 items-end gap-3">
         {BARS.map((h, i) => (
@@ -65,7 +65,7 @@ export function HeroPreview() {
         className="glass absolute -right-4 -bottom-10 !bg-slate-950/85 hidden max-w-[15rem] rounded-2xl p-3 text-xs sm:block"
       >
         <p className="font-semibold text-amber-300">⚡ Food Delivery is climbing</p>
-        <p className="mt-1 text-[var(--color-muted)]">Up $96 vs last month. A 30% cut saves ~$1.1k a year.</p>
+        <p className="mt-1 text-[var(--color-muted)]">Up ₹1,150 vs last month. A 30% cut saves ~₹14k a year.</p>
       </motion.div>
     </motion.div>
   );

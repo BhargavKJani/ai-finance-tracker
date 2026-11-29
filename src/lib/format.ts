@@ -1,7 +1,10 @@
-export const CURRENCIES = ["USD", "EUR", "GBP", "INR", "CAD", "AUD"] as const;
+export const CURRENCIES = ["INR", "USD", "EUR", "GBP", "AED", "CAD", "AUD"] as const;
 
-export function formatMoney(n: number, currency = "USD", opts: { decimals?: boolean; compact?: boolean } = {}): string {
-  return new Intl.NumberFormat("en-US", {
+/** Indian rupees use Indian digit grouping (₹1,25,000); other currencies use international grouping. */
+export const localeFor = (currency: string) => (currency === "INR" ? "en-IN" : "en-US");
+
+export function formatMoney(n: number, currency = "INR", opts: { decimals?: boolean; compact?: boolean } = {}): string {
+  return new Intl.NumberFormat(localeFor(currency), {
     style: "currency",
     currency,
     notation: opts.compact ? "compact" : "standard",

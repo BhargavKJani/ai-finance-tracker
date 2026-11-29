@@ -81,7 +81,7 @@ function isoFrom(y: number, m: number, d: number): string | null {
   return `${y}-${pad(m)}-${pad(d)}`;
 }
 
-/** Guesses day/month order from a list of slash/dash dates. */
+/** Guesses day/month order from a list of slash/dash dates; ambiguous lists default to day-first, as Indian banks write them. */
 export function detectDateOrder(values: string[]): DateOrder {
   for (const v of values) {
     const m = v.match(/^(\d{1,2})[/.\-](\d{1,2})[/.\-](\d{2,4})/);
@@ -89,7 +89,7 @@ export function detectDateOrder(values: string[]): DateOrder {
     if (Number(m[1]) > 12) return "DMY";
     if (Number(m[2]) > 12) return "MDY";
   }
-  return "MDY";
+  return "DMY";
 }
 
 export function parseDate(raw: string, order: DateOrder = "MDY"): string | null {

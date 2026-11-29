@@ -9,7 +9,7 @@ import { setAiSession } from "@/lib/billing/session-store";
 import { clearAll, DEFAULT_SETTINGS, loadSettings, loadTransactions, saveSettings, saveTransactions, type Settings } from "@/lib/storage";
 import type { AiMode, NewTransaction, Transaction } from "@/lib/types";
 
-export const SAMPLE_FILES = ["checking.csv", "credit-card.csv"];
+export const SAMPLE_FILES = ["hdfc-savings.csv", "icici-credit-card.csv"];
 
 export interface Toast {
   id: number;

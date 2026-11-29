@@ -19,7 +19,7 @@ export interface FinanceSnapshot {
   forecast: { month: string; expenses: number; income: number } | null;
 }
 
-export function buildSnapshot(txns: Transaction[], currency = "USD"): FinanceSnapshot | null {
+export function buildSnapshot(txns: Transaction[], currency = "INR"): FinanceSnapshot | null {
   const s = summarize(txns);
   if (!s) return null;
   const f = forecastNextMonth(txns);
@@ -46,7 +46,7 @@ export function buildSnapshot(txns: Transaction[], currency = "USD"): FinanceSna
 }
 
 const money = (n: number, currency: string) =>
-  new Intl.NumberFormat("en-US", { style: "currency", currency, maximumFractionDigits: 0 }).format(n);
+  new Intl.NumberFormat(currency === "INR" ? "en-IN" : "en-US", { style: "currency", currency, maximumFractionDigits: 0 }).format(n);
 const pct = (n: number) => `${Math.round(n * 100)}%`;
 
 /** Deterministic, rule-based insights used in demo mode (no API key). */
