@@ -72,7 +72,7 @@ export function Subscriptions({ transactions, currency }: { transactions: Transa
                   )}
                   <span>
                     <BellRing className="mr-0.5 inline h-3 w-3" />
-                    next {d >= 0 && d <= 31 ? (d === 0 ? "today" : `in ${d} day${d === 1 ? "" : "s"}`) : `~${new Date(s.nextDate).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}`}
+                    {d < 0 && d >= -10 ? "due now" : d >= 0 && d <= 31 ? (d === 0 ? "next today" : `next in ${d} day${d === 1 ? "" : "s"}`) : `next ~${new Date(s.nextDate).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}`}
                   </span>
                 </p>
               </div>

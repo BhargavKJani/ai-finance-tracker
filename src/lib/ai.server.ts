@@ -87,7 +87,7 @@ export async function insights(snapshot: FinanceSnapshot, allowAi = hasApiKey())
   try {
     const msg = await client().messages.create({
       model: MODEL,
-      max_tokens: 2000,
+      max_tokens: 3000,
       system:
         "You are a friendly, precise personal-finance coach inside a budgeting app. " +
         "You get an aggregated monthly snapshot (no raw transactions). Write 4 short, specific, actionable insight cards. " +
@@ -119,6 +119,7 @@ export async function insights(snapshot: FinanceSnapshot, allowAi = hasApiKey())
             additionalProperties: false,
           },
         },
+        effort: "low",
       },
     });
     const parsed = JSON.parse(firstText(msg)) as { insights: Insight[] };
@@ -141,13 +142,14 @@ export async function ask(
   try {
     const msg = await client().messages.create({
       model: MODEL,
-      max_tokens: 700,
+      max_tokens: 2000,
+      output_config: { effort: "low" },
       system:
         "You are Moneytwin, a warm, sharp personal-finance assistant for Indian users. You get the user's spending as " +
         "monthly totals by category and by merchant (amounts are positive spend in the given currency), plus detected " +
         "subscriptions, EMIs and SIPs. Answer the question using ONLY these numbers; add them up carefully and say which months you used. " +
         "If the data can't answer it, say so plainly. Use ₹ and Indian digit grouping (₹1,25,000) for INR. " +
-        "Be concise: at most 5 short sentences or bullets. Practical money-saving tips are welcome; " +
+        "Write plain text (no Markdown, no asterisks); use \"•\" for bullets. Be concise: at most 5 short sentences or bullets. Practical money-saving tips are welcome; " +
         "never recommend specific stocks, funds or financial products, and don't give tax or legal advice.\n\n" +
         `DATA (JSON):\n${JSON.stringify(context)}`,
       messages: [
@@ -155,7 +157,12 @@ export async function ask(
         { role: "user" as const, content: question },
       ],
     });
-    const answer = firstText(msg).trim();
+    const answer = msg.content
+      .map((b) => (b.type === "text" ? b.text : ""))
+      .join("")
+      .replace(/\*\*(.+?)\*\*/g, "$1")
+      .trim();
+    if (!answer && msg.stop_reason === "max_tokens") throw new Error("answer cut off (max_tokens)");
     if (!answer) throw new Error("empty answer");
     return { mode: "claude", answer };
   } catch (err) {
