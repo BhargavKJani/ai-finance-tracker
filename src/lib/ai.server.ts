@@ -3,6 +3,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { EXPENSE_CATEGORY_NAMES, normaliseCategory } from "./categories";
 import { mockCategorize, mockInsights, type FinanceSnapshot } from "./insights";
 import type { AiMode, Insight } from "./types";
+import { answerLocally, type AskContext, type ChatTurn } from "./ask";
 
 // Haiku 5.5 keeps a statement's AI cost well under ₹1, which makes the ₹9 / ₹49 plans profitable.
 export const MODEL = "claude-haiku-5-5";
@@ -126,5 +127,39 @@ export async function insights(snapshot: FinanceSnapshot, allowAi = hasApiKey())
   } catch (err) {
     console.error("[insights] Claude call failed, using demo fallback:", err);
     return { mode: "demo", insights: mockInsights(snapshot) };
+  }
+}
+
+/** "Ask Moneytwin": answers a question from aggregated totals only. */
+export async function ask(
+  question: string,
+  context: AskContext,
+  history: ChatTurn[],
+  allowAi = hasApiKey(),
+): Promise<{ mode: AiMode; answer: string }> {
+  if (!allowAi) return { mode: "demo", answer: answerLocally(question, context) };
+  try {
+    const msg = await client().messages.create({
+      model: MODEL,
+      max_tokens: 700,
+      system:
+        "You are Moneytwin, a warm, sharp personal-finance assistant for Indian users. You get the user's spending as " +
+        "monthly totals by category and by merchant (amounts are positive spend in the given currency), plus detected " +
+        "subscriptions, EMIs and SIPs. Answer the question using ONLY these numbers; add them up carefully and say which months you used. " +
+        "If the data can't answer it, say so plainly. Use ₹ and Indian digit grouping (₹1,25,000) for INR. " +
+        "Be concise: at most 5 short sentences or bullets. Practical money-saving tips are welcome; " +
+        "never recommend specific stocks, funds or financial products, and don't give tax or legal advice.\n\n" +
+        `DATA (JSON):\n${JSON.stringify(context)}`,
+      messages: [
+        ...history.map((t) => ({ role: t.role, content: t.text })),
+        { role: "user" as const, content: question },
+      ],
+    });
+    const answer = firstText(msg).trim();
+    if (!answer) throw new Error("empty answer");
+    return { mode: "claude", answer };
+  } catch (err) {
+    console.error("[ask] Claude call failed, using demo fallback:", err);
+    return { mode: "demo", answer: answerLocally(question, context) };
   }
 }

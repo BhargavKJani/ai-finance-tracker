@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BrainCircuit, FileUp, LineChart, Lock, SlidersHorizontal, Sparkles, Tags, Zap } from "lucide-react";
+import { MessageCircleQuestion, Repeat, BrainCircuit, FileUp, LineChart, Lock, SlidersHorizontal, Sparkles, Tags, Zap } from "lucide-react";
 import { Background } from "@/components/Background";
 import { HeroPreview } from "@/components/HeroPreview";
 import { Nav } from "@/components/Nav";
@@ -7,7 +7,9 @@ import { Pricing } from "@/components/Pricing";
 import { Footer } from "@/components/Footer";
 
 const FEATURES = [
-  { icon: FileUp, title: "Drop in any bank CSV", body: "Smart column and date detection handles Amount or Debit/Credit layouts, US and EU dates. Duplicates are skipped automatically." },
+  { icon: MessageCircleQuestion, title: "Ask Moneytwin", body: "Chat with Claude about your money: \"How much did I spend on Swiggy in October?\" or \"Where can I save ₹5,000 a month?\" Only monthly totals are shared." },
+  { icon: Repeat, title: "Subscription & auto-debit finder", body: "Spots Netflix, Spotify, gym, EMIs, SIPs and bills, shows what they cost a year and when the next charge lands, all on your phone." },
+  { icon: FileUp, title: "Drop in any bank CSV", body: "HDFC, ICICI, SBI, Axis or any card statement. Smart column and date detection, duplicates skipped automatically." },
   { icon: Tags, title: "Rules first, AI second", body: "Fast keyword rules categorise most rows instantly. Only unknown merchants go to Claude, so it stays cheap and private." },
   { icon: LineChart, title: "Animated dashboard", body: "Monthly income vs. spend, category breakdowns and trend lines that update the moment you import or edit." },
   { icon: Zap, title: "Next-month forecast", body: "A recency-weighted, trend-aware model per category predicts next month's spending before it happens." },

@@ -7,6 +7,9 @@ import { categoryBreakdown, categoryByMonth, forecastNextMonth, monthLabel, mont
 import { toCSV } from "@/lib/csv";
 import { CURRENCIES } from "@/lib/format";
 import { buildSnapshot } from "@/lib/insights";
+import { buildAskContext } from "@/lib/ask";
+import { AskMoneytwin } from "./AskMoneytwin";
+import { Subscriptions } from "./Subscriptions";
 import { useFinance } from "@/hooks/useFinance";
 import { Logo } from "../Logo";
 import { AccountButton } from "../AccountButton";
@@ -32,6 +35,7 @@ export function Dashboard() {
   const forecast = useMemo(() => forecastNextMonth(transactions), [transactions]);
   const byMonth = useMemo(() => categoryByMonth(transactions), [transactions]);
   const snapshot = useMemo(() => buildSnapshot(transactions, currency), [transactions, currency]);
+  const askContext = useMemo(() => buildAskContext(transactions, currency), [transactions, currency]);
   const months = totals.map((t) => t.month);
   const activeMonth = month && months.includes(month) ? month : summary?.latestMonth;
   const breakdown = useMemo(() => categoryBreakdown(transactions, activeMonth), [transactions, activeMonth]);
@@ -169,6 +173,10 @@ export function Dashboard() {
                 <Panel title="Category trends" subtitle="Top flexible categories over time" delay={0.15}>
                   <TrendChart byMonth={byMonth} forecast={forecast} categories={topCats} currency={currency} />
                 </Panel>
+              </div>
+              <div className="grid gap-4 sm:gap-5 lg:grid-cols-2">
+                {askContext && <AskMoneytwin context={askContext} />}
+                <Subscriptions transactions={transactions} currency={currency} />
               </div>
               {forecast && <WhatIf forecast={forecast} currency={currency} />}
               <Transactions transactions={transactions} currency={currency} onCategory={f.updateCategory} onDelete={f.remove} />
