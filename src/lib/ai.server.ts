@@ -136,7 +136,7 @@ export async function ask(
   context: AskContext,
   history: ChatTurn[],
   allowAi = hasApiKey(),
-): Promise<{ mode: AiMode; answer: string }> {
+): Promise<{ mode: AiMode; answer: string; aiError?: string }> {
   if (!allowAi) return { mode: "demo", answer: answerLocally(question, context) };
   try {
     const msg = await client().messages.create({
@@ -160,6 +160,13 @@ export async function ask(
     return { mode: "claude", answer };
   } catch (err) {
     console.error("[ask] Claude call failed, using demo fallback:", err);
-    return { mode: "demo", answer: answerLocally(question, context) };
+    return { mode: "demo", answer: answerLocally(question, context), aiError: aiErrorCode(err) };
   }
+}
+
+/** Short, key-free reason for a failed Claude call, safe to return to the browser for support. */
+export function aiErrorCode(err: unknown): string {
+  const e = err as { status?: number; message?: string };
+  const msg = String(e?.message ?? err).replace(/sk-ant-[\w-]+/g, "[key]").replace(/apikey_[\w-]+/g, "[key]").slice(0, 160);
+  return e?.status ? `http-${e.status}: ${msg}` : msg;
 }
