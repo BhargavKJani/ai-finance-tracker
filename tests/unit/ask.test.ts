@@ -39,6 +39,12 @@ describe("Ask Moneytwin", () => {
     expect(r.answer).toMatch(/Spotify/);
   });
 
+  it("rejects empty or malformed contexts", () => {
+    expect(validContext({ currency: "INR", months: [], totals: [], merchants: [], categories: {} })).toBe(false);
+    expect(validContext({ ...ctx, months: ["Oct"] })).toBe(false);
+    expect(validContext(null)).toBe(false);
+  });
+
   it("cleans chat history", () => {
     expect(cleanHistory([{ role: "system", text: "x" }, { role: "user", text: "hi" }, 5])).toEqual([{ role: "user", text: "hi" }]);
   });

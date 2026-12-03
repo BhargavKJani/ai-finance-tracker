@@ -154,7 +154,11 @@ export function validContext(raw: unknown): raw is AskContext {
     !!c &&
     typeof c.currency === "string" &&
     Array.isArray(c.months) &&
+    c.months.length > 0 &&
+    c.months.length <= 60 &&
+    c.months.every((m) => typeof m === "string" && /^\d{4}-\d{2}$/.test(m)) &&
     Array.isArray(c.totals) &&
+    Array.isArray(c.subscriptions ?? []) &&
     Array.isArray(c.merchants) &&
     c.merchants.length <= 80 &&
     typeof c.categories === "object" &&
